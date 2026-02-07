@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIL</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIL</title>
+    <link rel="stylesheet" href="L3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <img id="Acads" src="academic 1.png" alt="Academic Library Image">
+    <img id="Acads2" src="academic 2.png" alt="Academic Library Image">
+    <img id="public" src="public 1.png" alt="Public Library Image">
+    <img id="public2" src="public 2.png" alt="Public Library Image">
+    <img id="special" src="special1.png" alt="Special Library Image">
+    <img id="special2" src="special2.png" alt="Special Library Image">
+    <img id="school" src="school1.png" alt="School Library Image">
+    <img id="school2" src="school2.png" alt="School Library Image">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="side-bar left-bar">
+        <div class="vertical-text">
+            R<br>O<br>O<br>T<br>S<br><br>O<br>F<br><br>D<br>A<br>T<br>A
+
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="side-bar right-bar">
+        <div class="vertical-text">
+            M<br>E<br>D<br>I<br>A<br><br>L<br>I<br>T<br>E<br>R<br>A<br>C<br>Y
+        </div>
+
+        <div class="title-container">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-box">
+        <a href="../index.html" class="nav-link">Intro to Media</a>
+        <a href="L2.html" class="nav-link">Types and Tales</a>
+        <a href="L3.html" class="nav-link">Roots of Data</a>
+    </div>
+    <i class="Human-source ">HUMAN SOURCES</i>
+    <i class="Human-source-term ">People who provide information, such as experts, eyewitnesses, or individuals with firsthand knowledge of a topic.</i>
+    <i class="Library">LIBRARY</i>
+    <i class="Library-term ">A collection of resources, such as books, journals, and databases, that can be accessed for research and information gathering.</i>
+    <i class="Type-of-Library ">TYPES OF LIBRARY</i>
+    <i class="Academic-Library ">ACADEMIC LIBRARY</i>
+    <i class="Academic-library-term ">It serves colleges and universities</i>
+    <i class="Public-Library ">PUBLIC LIBRARY</i>
+    <i class="Public-library-term ">It serves the general public</i>
+    <i class="Special-Library ">SPECIAL LIBRARY</i>
+    <i class="Special-library-term ">It serves specific organizations or industries, such as law firms, hospitals, or corporations.</i>
+    <i class="School-Library ">SCHOOL LIBRARY</i>
+    <i class="School-library-term ">serves students from Kindergarten to Grade 12</i>
+    <i class="Indigenous-media ">INDIGENOUS MEDIA</i>
+    <i class="Indigenous-media-term ">native; local; originating or produced naturally in a particular region/locality.</i>
+    <i class="INDIGENOUS-KNOWLEDGE ">INDIGENOUS KNOWLEDGE</i>
+    <i class="Indigenous-knowledge-term ">Traditional knowledge systems and practices passed down through generations within Indigenous communities.</i>
+    <i class="Indigenous-media-and-information ">INDIGENOUS MEDIA AND INFORMATION</i>
+    <i class="Indigenous-media-and-information-term ">The ways in which Indigenous peoples create, share, and access media and information that reflects their cultures, perspectives, and experiences.</i>
+    <i class="forms-of-indigenous ">FORMS OF INDIGENOUS MEDIA</i>
+    <i class="forms-of-indigenous-options ">• Folklore <br> • Gatherings <br> • Direct Observation <br> • Record <br> • Oral Instructions</i>
+    <i class="GATHERING-AND-SOCIAL-ORGANIZATIONS ">GATHERING AND SOCIAL ORGANIZATIONS</i>
+    <i class="Gathering-and-social-organizations-term ">This is a pattern of relationships between and among individuals and social groups.</i>
+    <i class="Internet ">INTERNET</i>
+    <i class="Internet-term ">A global computer network providing a variety of information and communication facilities, consisting of interconnected networks using standardized communication protocols.</i>
+
+<script>
+const hamburger = document.querySelector('.hamburger');
+const menuBox = document.querySelector('.menu-box');
+
+hamburger.addEventListener('click', () => {
+    menuBox.classList.toggle('open');
+    hamburger.classList.toggle('open');
+});
+
+// Scroll-triggered slide-in animation
+const elementsToAnimate = document.querySelectorAll('body > *:not(.side-bar):not(.menu-box)');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+elementsToAnimate.forEach(el => {
+    const finalOpacity = getComputedStyle(el).opacity;
+    const originalTransform = getComputedStyle(el).transform;
+    el.style.opacity = '0';
+    el.style.transform = originalTransform === 'none' ? 'translateY(50px)' : originalTransform + ' translateY(50px)';
+    el.style.setProperty('--final-transform', originalTransform === 'none' ? 'none' : originalTransform);
+    el.style.setProperty('--final-opacity', finalOpacity);
+    observer.observe(el);
+});
+</script>
+
+    
+</body>
+</html>

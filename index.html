@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIL</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <img id="feedback" src="feedback.png" alt="feedback-image" />
+    <img id="speech" src="speech.png" alt="speech-image" />
+    <!-- LEFT SIDEBAR -->
+    <div class="side-bar left-bar">
+        <div class="vertical-text">
+            I<br>N<br>T<br>R<br>O<br><br>T<br>O<br><br>M<br>E<br>D<br>I<br>A
+
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="side-bar right-bar">
+        <div class="vertical-text">
+            M<br>E<br>D<br>I<br>A<br><br>L<br>I<br>T<br>E<br>R<br>A<br>C<br>Y
+        </div>
+
+        <div class="title-container">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-box">
+        <a href="index.html" class="nav-link">Intro to Media</a>
+        <a href="L2L3/L2.html" class="nav-link">Types and Tales</a>
+        <a href="L2L3/L3.html" class="nav-link">Roots of Data</a>
+    </div>
+
+    <i class="communication">COMMUNICATION</i>
+    <i class="communication-term">Process of sharing and conveying messages</i>
+    <i class="one-way">One-way Process</i>
+    <i class="two-way">Two-way Process</i>
+    <i class="reason-communication">Why do we communicate?</i>
+    <i class="reason-communication-items">• Transfer of ideas<br>• Interacting with the society<br>• Education<br>• Update oneself<br>• Entertainment</i>
+    <i class="Information">INFORMATION</i>
+    <i class="information-term">the data or knowledge obtained from investigation, study, or instruction(merriam-webster.com)</i>
+    <i class="MEDIA">MEDIA</i>
+    <i class="media-term">means of communication</i>
+    <i class="Technology">TECHNOLOGY</i>
+    <i class="technology-term">the application of scientific knowledge for practical purposes</i>
+    <i class="Types">Types of Media</i>
+    <i class="types-items">• Print Media - printed publications<br>• Broadcast Media - transmission of radio and television signals<br>• New media or internet - digital platforms<br>• Non-traditional media - the literature to convince the media user</i>
+<script>
+const hamburger = document.querySelector('.hamburger');
+const menuBox = document.querySelector('.menu-box');
+
+hamburger.addEventListener('click', () => {
+    menuBox.classList.toggle('open');
+    hamburger.classList.toggle('open');
+});
+
+// Scroll-triggered slide-in animation
+const elementsToAnimate = document.querySelectorAll('body > *:not(.side-bar):not(.menu-box)');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+elementsToAnimate.forEach(el => {
+    const finalOpacity = getComputedStyle(el).opacity;
+    const originalTransform = getComputedStyle(el).transform;
+    el.style.opacity = '0';
+    el.style.transform = originalTransform === 'none' ? 'translateY(50px)' : originalTransform + ' translateY(50px)';
+    el.style.setProperty('--final-transform', originalTransform === 'none' ? 'none' : originalTransform);
+    el.style.setProperty('--final-opacity', finalOpacity);
+    observer.observe(el);
+});
+</script>
+
+
+</body>
+</html>

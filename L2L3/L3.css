@@ -1,0 +1,502 @@
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background-color: transparent; /* or just DELETE this line */
+}
+
+/* Prevent content hiding under sidebars */
+body {
+    background-image: url('banner-with-abstract-background-with-green-paper-cutout-waves.jpg'); /* replace with your image file */
+    background-size: cover;      /* fills screen */
+    background-position: center; /* centers image */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* stays when scrolling */
+    padding-left: 70px;  /* keep space for sidebars */
+    padding-right: 70px;
+}
+
+
+/* SIDEBARS (shared style) */
+.side-bar {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: 70px;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+}
+
+/* Left and Right positions */
+.left-bar { left: 0; }
+.right-bar { right: 0; }
+
+/* Vertical stacked text */
+.vertical-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    line-height: 1.6;
+    color: white;
+    opacity: 0.8;
+    text-align: center;
+}
+
+/* Make each letter take the same width */
+.vertical-text span {
+    display: block;
+    width: 24px;   /* pick a width that works visually */
+    text-align: center;
+}
+
+/* Hamburger container */
+.title-container {
+    position: absolute;
+    top: 25px;
+    right: 19px;
+    display: flex;
+    align-items: center;
+}
+/* Hamburger icon */
+.hamburger {
+    width: 30px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 4px;
+    width: 100%;
+    background: white;
+    border-radius: 2px;
+    transition: 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Glow on hover */
+.hamburger:hover span {
+    box-shadow: 0 0 8px white, 0 0 12px white;
+}
+
+/* Click animation */
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* MENU BOX */
+.menu-box {
+    position: fixed;
+    top: 80px;
+    right: 90px;
+    width: 200px;
+    background: rgba(0, 0, 0, 0.95);
+    border-radius: 10px;
+    padding: 15px 0;
+    text-align:center;
+
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.menu-box.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.menu-box .nav-link {
+    display: block;
+    margin: 12px 0;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.menu-box .nav-link:hover {
+    transform: scale(1.5);              /* makes the link bigger */
+    text-shadow: 0 0 8px white;          /* white glow effect */
+}
+
+
+.Library{
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 46px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Library-term {
+    position: absolute;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 34px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.Type-of-Library{
+    position: absolute;
+    top: 450px;
+    left: 20%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Academic-Library{
+    position: absolute;
+    top: 550px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Academic-library-term {
+    position: absolute;
+    top: 630px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+#Acads {
+    position: absolute;
+    top: 720px;
+    left: 10%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+#Acads2 {
+    position: absolute;
+    top: 720px;
+    left: 60%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+
+.Public-Library{
+    position: absolute;
+    top: 1080px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.Public-library-term{
+    position: absolute;
+    top: 1160px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+#public {
+    position: absolute;
+    top: 1250px;
+    left: 10%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+#public2 {
+    position: absolute;
+    top: 1250px;
+    left: 60%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+.Special-Library{
+    position: absolute;
+    top: 1600px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Special-library-term{
+    position: absolute;
+    top: 1690px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+#special {
+    position: absolute;
+    top: 1820px;
+    left: 10%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+#special2 {
+    position: absolute;
+    top: 1820px;
+    left: 60%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+.School-Library {
+    position: absolute;
+    top: 2170px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+
+}
+.School-library-term{
+    position: absolute;
+    top: 2260px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+#school {
+    position: absolute;
+    top: 2390px;
+    left: 10%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+#school2 {
+    position: absolute;
+    top: 2390px;
+    left: 60%;
+    width: 400px;
+    height: 240px;
+    opacity: 0.9;
+    border: 10px solid brown;
+}
+.Human-source{
+    position: absolute;
+    top: 2800px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 46px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Human-source-term{
+    position: absolute;
+    top: 2900px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 34px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+.Indigenous-media{
+    position: absolute;
+    top: 3200px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 46px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Indigenous-media-term{
+    position: absolute;
+    top: 3300px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 34px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+.INDIGENOUS-KNOWLEDGE{
+    position: absolute;
+    top: 3550px;
+    left: 25%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Indigenous-knowledge-term{
+    position: absolute;
+    top: 3630px;
+    left: 25%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+    width: 400px;
+}
+.forms-of-indigenous{
+    position: absolute;
+    top: 3510px;
+    left: 72%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.forms-of-indigenous-options{
+    position: absolute;
+    top: 3630px;
+    left: 72%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+    width: 400px;
+}
+.Indigenous-media-and-information{
+    position: absolute;
+    top: 3900px;
+    left: 35%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Indigenous-media-and-information-term{
+    position: absolute;
+    top: 4000px;
+    left: 49%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: left;
+    opacity: 0.9;
+    width: 1100px;
+    text-indent: 30px;
+}
+.GATHERING-AND-SOCIAL-ORGANIZATIONS    {
+    position: absolute;
+    top: 4200px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Gathering-and-social-organizations-term{
+    position: absolute;
+    top: 4340px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;   
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+    width: 800px;
+}
+
+.Internet{
+    position: absolute;
+    top: 4550px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 46px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+.Internet-term{
+    position: absolute;
+    top: 4650px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 34px;
+    font-weight: normal;
+    text-align: center;
+    opacity: 0.9;
+}
+
+/* Slide-in animation for all elements except sidebars */
+@keyframes slideIn {
+    from { opacity: 0; }
+    to { transform: var(--final-transform); opacity: var(--final-opacity, 1); }
+}
+
+.fade-in {
+    animation: slideIn 2s ease-out forwards;
+}
+
+.side-bar,
+.side-bar * {
+    animation: none;
+}
+
+

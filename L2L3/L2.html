@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIL</title>
+    <link rel="stylesheet" href="L2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- LEFT SIDEBAR -->
+    <div class="side-bar left-bar">
+        <div class="vertical-text">
+            T<br>Y<br>P<br>E<br>S<br><br>A<br>N<br>D<br><br>T<br>A<br>L<br>E<br>S
+        </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="side-bar right-bar">
+        <div class="vertical-text">
+            M<br>E<br>D<br>I<br>A<br><br>L<br>I<br>T<br>E<br>R<br>A<br>C<br>Y
+        </div>
+
+        <div class="title-container">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu-box">
+        <a href="../index.html" class="nav-link">Intro to Media</a>
+        <a href="L2.html" class="nav-link">Types and Tales</a>
+        <a href="L3.html" class="nav-link">Roots of Data</a>
+    </div>
+    <i class="Media-Literacy">MEDIA LITERACY</i>
+    <i class="media-literacy-term">Ability to read, analyze, evaluate and produce communication in a variety of media forms</i>
+    <i class="INFORMATION-LITERACY">INFORMATION LITERACY</i>
+    <i class="information-literacy-term">Ability to recognize when information is needed and to locate, evaluate, effectively use and communicate information in its various formats</i>
+    <i class="TECHNOLOGY-LITERACY">TECHNOLOGY LITERACY</i>
+    <i class="technology-literacy-term">Ability to use digital technology, communication tools or networks to locate, evaluate, use, and create information</i>
+    <i class="Responsible-use">Responsible use of social media </i>
+    <i class="responsible-use-items">• Spread Love, Not Hate<br>• Use Moderately<br>• Think Before You Click<br>• No to TMI(Too Much Information)</i>
+    <i class="evolution-media">The Evolution of Traditional to New Media</i>
+    <i class="Prehistoric-Age">PREHISTORIC AGE</i>
+    <i class="Prehistoric-term">Before the invention of writing, people communicated through cave paintings, gestures, and oral traditions.</i>
+    <i class="Hierographics">HIEROGRAPHICS</i>
+    <i class="Hierographics-term">The use of symbols and images to represent ideas and concepts, often used in ancient civilizations.</i>
+    <i class="Industrial-Age">INDUSTRIAL AGE</i>
+    <i class="Industrial-events">• <u>Johannes Gutenburg</u> printed the bible(1453) <br> • First modern newspaper <u>"Relation"</u> in Germeny(1605) <br> • First surviving <u>Photograph</u> was taken in France(1826) <br> • <u>Samuel Morse</u> invented the <u>morse code</u> held in <u>Philadelphia</u> </i>
+    <i class="Electronic-Age">ELECTRONIC AGE</i>
+    <i class="Electronic-events">• <u>Telegraph</u> was invented in 1843 <br> • <u>Radio</u> was invented in 1895 by <u>Guglielmo Marconi</u> <br> • <u>Television</u> was invented in 1927 by <u>Philo Fransworth</u> <br> • <u>Telephone</u> was invented in 1876 by <u>Alexander Graham Bell</u> <br> • <u>Phonograph</u> was invented in 1877 by <u>Thomas Edison</u> <br>  • <u>Programma 101</u> was the first sold desktop computer in 1965 </i>
+    <i class="New-Media-Age">NEW MEDIA AGE</i>
+    <i class="New-Media-events">• <u>World Wide Web</u> was invented in 1989 by <u>Tim Berners-Lee</u> <br> • <u>Google</u> was founded in 1997 by <u>Larry Page</u> and <u>Sergey Brin</u> <br> • <u>Cercullar handheld phone</u> was invented in 1979 by <u>Martin Cooper</u> <br> • <u>E-mail</u> was invented in 1972 by <u>Ray Tomlinson</u><br> • <u>Arplanet(Precursor of the Internet)</u> was discovered on 1969 <br> • The 21st centuary <u>Web 2.0</u> was created</i>
+    <i class="Freedom-of-press">FREEDOM OF PRESS</i>
+    <i class="Freedom-of-press-term">The right to circulate opinions in print without censorship by the government.</i>
+    <i class="Media-Habits">MEDIA HABITS</i>
+    <i class="Media-habit-term">The ways in which individuals consume and interact with media, including the types of media they use, the frequency of use, and the impact on their daily lives.</i>
+    <i class="Media-lifestyle">MEDIA LIFESTYLE</i>
+    <i class="Media-lifestyle-term">The way in which media consumption and production are integrated into an individual's daily life, shaping their identity, values, and social interactions.</i>
+    <i class="Media-Preferences">MEDIA PREFERENCES</i>
+    <i class="Media-Preferences-term">The specific types of media content that an individual prefers to consume, such as news, entertainment, or social media.</i>
+<script>
+const hamburger = document.querySelector('.hamburger');
+const menuBox = document.querySelector('.menu-box');
+
+hamburger.addEventListener('click', () => {
+    menuBox.classList.toggle('open');
+    hamburger.classList.toggle('open');
+});
+
+// Scroll-triggered slide-in animation
+const elementsToAnimate = document.querySelectorAll('body > *:not(.side-bar):not(.menu-box)');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+elementsToAnimate.forEach(el => {
+    const finalOpacity = getComputedStyle(el).opacity;
+    const originalTransform = getComputedStyle(el).transform;
+    el.style.opacity = '0';
+    el.style.transform = originalTransform === 'none' ? 'translateY(50px)' : originalTransform + ' translateY(50px)';
+    el.style.setProperty('--final-transform', originalTransform === 'none' ? 'none' : originalTransform);
+    el.style.setProperty('--final-opacity', finalOpacity);
+    observer.observe(el);
+});
+</script>
+</body>
+</html>
